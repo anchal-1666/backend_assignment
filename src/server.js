@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import adminQuestionRoutes from './routes/adminQuestionRoutes.js';
+import testRoutes from './routes/testRoutes.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 dotenv.config();
@@ -31,6 +32,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin/questions', adminQuestionRoutes);
+app.use('/api/tests', testRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
